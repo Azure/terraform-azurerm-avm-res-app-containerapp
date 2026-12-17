@@ -1,7 +1,7 @@
 # This ensures we have unique CAF compliant names for our resources.
 module "naming" {
-  source  = "Azure/naming/azurerm"
-  version = "0.4.0"
+  source  = "Azure/avm-utl-naming/azure"
+  version = "0.2.0"
 }
 
 locals {
@@ -147,6 +147,7 @@ module "node_app" {
   source = "../../"
 
   container_app_environment_resource_id = azapi_resource.managed_environment.id
+  location                              = azurerm_resource_group.this.location
   name                                  = "${module.naming.container_app.name_unique}-node"
   resource_group_name                   = azurerm_resource_group.this.name
   template = {
@@ -176,7 +177,7 @@ module "node_app" {
     app_protocol = "http"
     app_port     = local.node_port
   }
-  enable_telemetry = false
+  enable_telemetry = var.enable_telemetry
   ingress = {
     external_enabled = false
     target_port      = local.node_port
@@ -185,7 +186,6 @@ module "node_app" {
       percentage      = 100
     }]
   }
-  location = azurerm_resource_group.this.location
   managed_identities = {
     user_assigned_resource_ids = [azurerm_user_assigned_identity.nodeapp.id]
   }
@@ -201,6 +201,7 @@ module "python_app" {
   source = "../../"
 
   container_app_environment_resource_id = azapi_resource.managed_environment.id
+  location                              = azurerm_resource_group.this.location
   name                                  = "${module.naming.container_app.name_unique}-python"
   resource_group_name                   = azurerm_resource_group.this.name
   template = {
@@ -217,8 +218,7 @@ module "python_app" {
     enabled = true
     app_id  = "pythonapp"
   }
-  enable_telemetry  = false
-  location          = azurerm_resource_group.this.location
+  enable_telemetry  = var.enable_telemetry
   resource_group_id = azurerm_resource_group.this.id
   revision_mode     = "Single"
 

@@ -122,10 +122,7 @@ resource "azapi_resource" "container_app" {
       workloadProfileName  = var.workload_profile_name
     }
   }
-  create_headers            = var.enable_telemetry ? { "User-Agent" : local.avm_azapi_header } : null
-  delete_headers            = var.enable_telemetry ? { "User-Agent" : local.avm_azapi_header } : null
   ignore_null_property      = true
-  read_headers              = var.enable_telemetry ? { "User-Agent" : local.avm_azapi_header } : null
   response_export_values    = ["*"]
   retry                     = var.retry
   schema_validation_enabled = false
@@ -144,8 +141,7 @@ resource "azapi_resource" "container_app" {
         ] : null
     } }
   } : null
-  tags           = var.tags
-  update_headers = var.enable_telemetry ? { "User-Agent" : local.avm_azapi_header } : null
+  tags = var.tags
 
   dynamic "identity" {
     for_each = module.avm_interfaces.managed_identities_azapi == null ? [] : [1]
@@ -155,6 +151,7 @@ resource "azapi_resource" "container_app" {
       identity_ids = module.avm_interfaces.managed_identities_azapi.identity_ids
     }
   }
+
   dynamic "timeouts" {
     for_each = var.timeouts == null ? [] : [var.timeouts]
 
@@ -314,10 +311,9 @@ resource "azapi_resource_action" "post_creation_update" {
     interval_seconds    = 10
   }
 
-  depends_on = [azapi_resource.container_app]
-
   lifecycle {
     ignore_changes       = all
     replace_triggered_by = [terraform_data.update_keeper]
   }
+  depends_on = [azapi_resource.container_app]
 }

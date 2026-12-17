@@ -37,6 +37,7 @@ module "app" {
   source = "../.."
 
   container_app_environment_resource_id = azurerm_container_app_environment.example.id
+  location                              = azurerm_resource_group.test.location
   name                                  = "testapp"
   resource_group_name                   = azurerm_resource_group.test.name
   template = {
@@ -68,7 +69,7 @@ module "app" {
       }
     }
   }
-  enable_telemetry = false
+  enable_telemetry = var.enable_telemetry
   ingress = {
     allow_insecure_connections = true
     external_enabled           = true
@@ -79,7 +80,6 @@ module "app" {
       percentage      = 100
     }]
   }
-  location          = azurerm_resource_group.test.location
   resource_group_id = azurerm_resource_group.test.id
   revision_mode     = "Single"
   secrets = {
@@ -122,6 +122,16 @@ No required inputs.
 ## Optional Inputs
 
 The following input variables are optional (have default values):
+
+### <a name="input_enable_telemetry"></a> [enable\_telemetry](#input\_enable\_telemetry)
+
+Description: This variable controls whether or not telemetry is enabled for the module.  
+For more information see <https://aka.ms/avm/telemetryinfo>.  
+If it is set to false, then no telemetry will be collected.
+
+Type: `bool`
+
+Default: `true`
 
 ### <a name="input_location"></a> [location](#input\_location)
 

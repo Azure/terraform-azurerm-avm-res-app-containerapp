@@ -1,7 +1,7 @@
 # This ensures we have unique CAF compliant names for our resources.
 module "naming" {
-  source  = "Azure/naming/azurerm"
-  version = "0.4.0"
+  source  = "Azure/avm-utl-naming/azure"
+  version = "0.2.0"
 }
 
 # This is required for resource modules
@@ -32,6 +32,7 @@ module "container_app" {
   source = "../../"
 
   container_app_environment_resource_id = azurerm_container_app_environment.this.id
+  location                              = azurerm_resource_group.this.location
   name                                  = module.naming.container_app.name_unique
   resource_group_name                   = azurerm_resource_group.this.name
   template = {
@@ -44,7 +45,7 @@ module "container_app" {
     min_replicas = 1
     max_replicas = 1
   }
-  enable_telemetry = false
+  enable_telemetry = var.enable_telemetry
   ingress = {
     external_enabled = true
     target_port      = 80
@@ -53,7 +54,6 @@ module "container_app" {
       percentage      = 100
     }]
   }
-  location          = azurerm_resource_group.this.location
   resource_group_id = azurerm_resource_group.this.id
   revision_mode     = "Single"
 }

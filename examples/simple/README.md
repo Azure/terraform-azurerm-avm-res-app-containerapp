@@ -7,8 +7,8 @@ This deploys the module in its simplest form.
 ```hcl
 # This ensures we have unique CAF compliant names for our resources.
 module "naming" {
-  source  = "Azure/naming/azurerm"
-  version = "0.4.0"
+  source  = "Azure/avm-utl-naming/azure"
+  version = "0.2.0"
 }
 
 # This is required for resource modules
@@ -39,6 +39,7 @@ module "container_app" {
   source = "../../"
 
   container_app_environment_resource_id = azurerm_container_app_environment.this.id
+  location                              = azurerm_resource_group.this.location
   name                                  = module.naming.container_app.name_unique
   resource_group_name                   = azurerm_resource_group.this.name
   template = {
@@ -51,7 +52,7 @@ module "container_app" {
     min_replicas = 1
     max_replicas = 1
   }
-  enable_telemetry = false
+  enable_telemetry = var.enable_telemetry
   ingress = {
     external_enabled = true
     target_port      = 80
@@ -60,7 +61,6 @@ module "container_app" {
       percentage      = 100
     }]
   }
-  location          = azurerm_resource_group.this.location
   resource_group_id = azurerm_resource_group.this.id
   revision_mode     = "Single"
 }
@@ -93,7 +93,17 @@ No required inputs.
 
 ## Optional Inputs
 
-No optional inputs.
+The following input variables are optional (have default values):
+
+### <a name="input_enable_telemetry"></a> [enable\_telemetry](#input\_enable\_telemetry)
+
+Description: This variable controls whether or not telemetry is enabled for the module.  
+For more information see <https://aka.ms/avm/telemetryinfo>.  
+If it is set to false, then no telemetry will be collected.
+
+Type: `bool`
+
+Default: `true`
 
 ## Outputs
 
@@ -111,9 +121,9 @@ Version:
 
 ### <a name="module_naming"></a> [naming](#module\_naming)
 
-Source: Azure/naming/azurerm
+Source: Azure/avm-utl-naming/azure
 
-Version: 0.4.0
+Version: 0.2.0
 
 <!-- markdownlint-disable-next-line MD041 -->
 ## Data Collection
