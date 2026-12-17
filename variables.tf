@@ -828,7 +828,7 @@ This object defines the ingress properties for the container app:
 - `client_certificate_mode` - (Optional) The mode for client certificate authentication. Possible values include `accept`, `ignore`, and `require`.
 - `exposed_port` - (Optional) The exposed port on the container for the Ingress traffic. Defaults to `0`.
 - `external_enabled` - (Optional) Are connections to this Ingress from outside the Container App Environment enabled? Defaults to `false`.
-- `target_port` - (Optional) The target port on the container for the Ingress traffic. When not set, the Container App will automatically select an available port if only one is exposed.
+- `target_port` - (Optional) The target port on the container for the Ingress traffic. For HTTP ingress, if not set, Azure Container Apps detects the port automatically when the container listens on exactly one port. Required for TCP ingress.
 - `transport` - (Optional) The transport method for the Ingress. Possible values include `auto`, `http`, `http2`, and `tcp`. Defaults to `auto`.
 
 ---
